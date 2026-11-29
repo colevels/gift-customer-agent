@@ -1,48 +1,48 @@
 # gift-customer-agent
 
-A Discord bot that helps a Thai car-rental business (包车 / chauffeured car hire) answer Chinese-speaking customers.
+บอท Discord ช่วยธุรกิจรถเช่าพร้อมคนขับ (包车) ตอบลูกค้าคนจีน
 
-The operator posts a chat screenshot or a message in Discord. The bot opens a thread and acknowledges it right away. Claude then reads the screenshot and posts a draft reply into the thread:
+แอดมินส่งแคปแชทหรือข้อความลง Discord บอทจะเปิด thread แล้วตอบรับเรื่องทันที จากนั้น Claude จะอ่านแคปแชทแล้วโพสต์ร่างคำตอบลงใน thread ดังนี้
 
 - `📝 ร่างคำตอบ`
-- a Thai summary of what the customer asked
-- the reply in polite Simplified Chinese
-- a line-by-line Thai translation of that reply
+- สรุปเป็นภาษาไทยว่าลูกค้าถามอะไร
+- คำตอบภาษาจีนตัวย่อแบบสุภาพ
+- คำแปลไทยกำกับทีละบรรทัด
 
-A human always checks the draft and sends it to the customer. The bot never contacts customers.
+คนต้องตรวจร่างแล้วส่งให้ลูกค้าเองทุกครั้ง บอทไม่ติดต่อลูกค้าโดยตรง
 
-Team members can also tag `@customer-agent` with a question, and the bot replies.
+คนในทีมแท็ก `@customer-agent` ถามคำถามได้ด้วย บอทจะตอบกลับ
 
-This is a proof of concept. Drafting is done by [Claude Code](https://claude.com/claude-code) polling a local queue every 2 minutes with `/loop`, not by calling a model API.
+โปรเจกต์นี้เป็น POC (proof of concept) การร่างคำตอบใช้ [Claude Code](https://claude.com/claude-code) รัน `/loop` เช็กคิวในเครื่องทุก 2 นาที ไม่ได้เรียก API ของโมเดล
 
-## Setup
+## วิธีติดตั้ง
 
-1. Create an application at https://discord.com/developers/applications.
-2. On the **Bot** tab, copy the token and enable **Message Content Intent**.
-3. Invite the bot to your server with the `bot` scope and these permissions:
+1. สร้างแอปที่ https://discord.com/developers/applications
+2. ไปที่แท็บ **Bot** แล้วก๊อป token และเปิด **Message Content Intent**
+3. เชิญบอทเข้าเซิร์ฟเวอร์ ใช้ scope `bot` และให้สิทธิ์ตามนี้
    - View Channels
    - Send Messages
    - Read Message History
    - Create Public Threads
    - Send Messages in Threads
-4. Install and configure:
+4. ติดตั้งและตั้งค่า
 
 ```sh
 npm install
-cp .env.example .env   # fill in DISCORD_TOKEN and WATCH_USERS
+cp .env.example .env   # ใส่ DISCORD_TOKEN และ WATCH_USERS
 npm start
 ```
 
-5. In Claude Code, open this folder and start a loop that runs `npm run -s pending`, drafts the replies, and posts each one with `npm run -s reply -- <messageId> <file>`. `CLAUDE.md` has the full workflow.
+5. เปิดโฟลเดอร์นี้ใน Claude Code แล้วสั่ง `/loop 2m` ให้รัน `npm run -s pending` ร่างคำตอบ แล้วโพสต์แต่ละอันด้วย `npm run -s reply -- <messageId> <file>` ขั้นตอนทั้งหมดอยู่ใน `CLAUDE.md`
 
-## Files
+## ไฟล์ในโปรเจกต์
 
-| File | Purpose |
+| ไฟล์ | หน้าที่ |
 | --- | --- |
-| `index.js` | The bot. It watches `WATCH_USERS`, opens threads, sends the acknowledgement, handles mentions, and runs `!ping` `!echo` `!send` `!thread` `!history`. |
-| `queue.js` | The work queue, stored in `data/queue.json`. |
-| `pending.js` | Lists items waiting for a draft and downloads their images. |
-| `reply.js` | Posts a draft to its thread and marks the item done. |
+| `index.js` | ตัวบอท เฝ้าผู้ใช้ใน `WATCH_USERS` เปิด thread ตอบรับเรื่อง รับการแท็ก และมีคำสั่ง `!ping` `!echo` `!send` `!thread` `!history` |
+| `queue.js` | คิวงาน เก็บไว้ที่ `data/queue.json` |
+| `pending.js` | แสดงงานที่รอร่างคำตอบ และดาวน์โหลดภาพมาไว้ในเครื่อง |
+| `reply.js` | โพสต์ร่างคำตอบลง thread แล้ว mark งานว่าเสร็จ |
 
 ## License
 
