@@ -17,6 +17,8 @@
 
 ## วิธีติดตั้ง
 
+> **Gift อ่านตรงนี้:** เปิด [HANDOFF.md](HANDOFF.md) แล้วก๊อป prompt ไปวางใน Claude Code จะมีคนพาทำทีละขั้นจนใช้งานได้ ไม่ต้องทำตามขั้นตอนด้านล่างเอง
+
 1. สร้างแอปที่ https://discord.com/developers/applications
 2. ไปที่แท็บ **Bot** แล้วก๊อป token และเปิด **Message Content Intent**
 3. เชิญบอทเข้าเซิร์ฟเวอร์ ใช้ scope `bot` และให้สิทธิ์ตามนี้
