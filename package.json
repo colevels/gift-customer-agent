@@ -8,7 +8,9 @@
     "start": "node --env-file=.env index.js",
     "dev": "node --watch --env-file=.env index.js",
     "pending": "node --env-file=.env pending.js",
-    "reply": "node --env-file=.env reply.js"
+    "reply": "node --env-file=.env reply.js",
+    "customers": "node --env-file=.env customers.js",
+    "route": "node --env-file=.env route.js"
   },
   "keywords": [],
   "author": "",
